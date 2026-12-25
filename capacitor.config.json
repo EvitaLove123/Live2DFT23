@@ -1,0 +1,6 @@
+{
+  "appId": "com.evita.live2dft23",
+  "appName": "Live2DFT23",
+  "webDir": "frontend",
+  "bundledWebRuntime": false
+}
