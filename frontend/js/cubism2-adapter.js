@@ -1,0 +1,3 @@
+// Legacy adapter boundary. Cubism 2.x uses a separate, incompatible runtime/API.
+// Do not pass Cubism 2 model data to the Cubism 3+ runtime.
+export class Cubism2Adapter{async loadModel(_modelFile){throw new Error("Cubism 2 legacy runtime is not installed. A separately licensed/authorized runtime is required.")}setParameter(_id,_value){throw new Error("Cubism 2 legacy runtime is not installed.")}}
