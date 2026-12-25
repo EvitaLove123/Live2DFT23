@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11131b">
+<title>Live2DFT23 — Face Tracking Studio</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">ASTER PROJECT</div><h1>Live2DFT23</h1></div><span class="status" id="status">Camera off</span></header>
+<main>
+<section class="stage card">
+<div class="section-head"><div><span class="eyebrow">LIVE PREVIEW</span><h2>Face tracking</h2></div><span class="pill" id="trackingState">Idle</span></div>
+<div class="preview" id="preview"><video id="camera" playsinline muted></video><canvas id="overlay"></canvas><div class="empty" id="emptyState"><div class="face-icon">◉</div><b>Camera preview</b><span>Start tracking to detect facial movement.</span></div></div>
+<div class="actions"><button id="startBtn" class="primary">Start tracking</button><button id="stopBtn" class="secondary" disabled>Stop</button><label class="secondary file-button">Import model<input id="modelInput" type="file" accept=".zip,.model3.json,.moc3,.moc,.json" /></label></div>
+<p class="hint" id="modelHint">No model loaded. Cubism runtime integration is required to render Live2D files.</p>
+</section>
+<section class="grid">
+<article class="card controls"><div class="section-head"><div><span class="eyebrow">TRACKING</span><h2>Controls</h2></div></div>
+<label class="range-label">Sensitivity <output id="sensitivityValue">1.0×</output></label><input id="sensitivity" type="range" min="0.5" max="2" value="1" step="0.1">
+<label class="range-label">Smoothing <output id="smoothingValue">0.65</output></label><input id="smoothing" type="range" min="0" max="0.95" value="0.65" step="0.05">
+<label class="toggle"><input id="mirror" type="checkbox" checked> Mirror camera</label><label class="toggle"><input id="showMesh" type="checkbox"> Show face points</label></article>
+<article class="card"><div class="section-head"><div><span class="eyebrow">LIVE VALUES</span><h2>Parameter monitor</h2></div></div><div id="parameters" class="parameters"></div></article>
+</section>
+<section class="card"><div class="section-head"><div><span class="eyebrow">EXPRESSIONS</span><h2>Expression signals</h2></div></div><div id="expressions" class="expressions"><span class="muted">Start camera tracking to read expression signals.</span></div></section>
+<footer>Live2DFT23 · Browser face tracking prototype</footer>
+</main></body></html>
